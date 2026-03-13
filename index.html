@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Saad | Cosmic Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Playfair+Display:italic,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-purple: #bc13fe;
+            --neon-glow: #8a4beb;
+            --deep-space: #3b165b;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--deep-space);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* Hero Section with your Image */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('cover.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 0 20px var(--neon-glow), 0 0 40px var(--neon-purple);
+            margin: 0;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Section styling */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Birthday Block */
+        .birthday-block{
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .heading-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            padding-bottom: 10px;
+            margin-top: 0px;
+            margin-bottom: 20px;
+        }
+
+        .birthday-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: white;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 
+                         0 0 20px rgba(255, 255, 255, 0.5);
+            margin: 0; 
+        }
+
+        /* Polaroids */
+        .polaroid-container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .polaroid {
+            transform: rotate(-3deg);
+            background: white;
+            padding: 15px 15px 40px 15px;
+            width: 250px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            animation: slowDrift 8s ease-in-out infinite;
+            transition: transform 0.3s ease;
+            margin: 20px;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .polaroid p {
+            color: #333;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        .polaroid:nth-child(2) { animation-delay: 1s; animation-duration: 9s; }
+        .polaroid:nth-child(3) { animation-delay: 2s; animation-duration: 7s; }
+
+        .polaroid:hover { z-index: 10; animation-play-state: running; }
+
+        @keyframes slowDrift {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        /* Letter Card */
+        .glass-card {
+            background: #7E428C;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: clamp(30px, 5vw, 60px);
+            border-radius: 30px;
+            max-width: 800px;
+            line-height: 1.8;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            margin-top: 0px;
+        }
+
+        /* Cake Section */
+        .cake-container {
+            text-align: center;
+        }
+
+        .neon-cake {
+            width: 200px;
+            height: auto;
+            filter: drop-shadow(0 0 10px var(--neon-purple)) drop-shadow(0 0 20px var(--neon-glow));
+            margin-bottom: 30px;
+        }
+
+        .cake-line {
+            fill: none;
+            stroke: white;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 500;
+            stroke-dashoffset: 500;
+            animation: drawCake 4s forwards ease-in-out;
+        }
+
+        @keyframes drawCake {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Wish Button */
+        .wish-btn {
+            background: none;
+            border: 2px solid var(--neon-purple);
+            color: white;
+            padding: 15px 45px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 15px var(--neon-purple);
+        }
+
+        .wish-btn:hover {
+            background: var(--neon-purple);
+            box-shadow: 0 0 40px var(--neon-purple);
+           
+        }
+    </style>
+</head>
+<body>
+    <canvas id="mainCanvas"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Happy Birthday, Saad</h1>
+        <p style="letter-spacing: 5px; opacity: 0.7;">From Aleema To Saad</p>
+    </section>
+
+    <!-- Birthday Boy + Polaroids -->
+    <section class="section">
+        <div class="birthday-block">
+            <div class="heading-wrapper">
+                <h1 class="birthday-heading">Birthday Boy</h1>
+            </div>
+
+            <div class="polaroid-container">
+                <div class="polaroid">
+                    <img src="s(1).jpeg" alt="Saad">
+                </div>
+                <div class="polaroid">
+                    <img src="ss(1).jpeg" alt="Saad">
+                </div>
+                <div class="polaroid">
+                    <img src="sss(1).jpeg" alt="Saad">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="section">
+        <div class="glass-card">
+            <h2 style="font-family: 'Playfair Display';font-style:  italic; color:#3b165c;">My Dear Saad,</h2>
+            <p>
+              My Dear Saad, Happy Birthday to the most special person in my life. Today is not just another day to celebrate your birthday, it is a day to celebrate you and the beautiful presence you have brought into my life. You may not fully realize the impact you have had on me, but your presence has brought a kind of warmth and light into my world that I had almost forgotten existed. Before you came into my life there were parts of me that felt tired and broken, and I had convinced myself that some wounds simply stay forever and that some sadness becomes a permanent part of who we are. But then you appeared in my life so gently and somehow without even trying you started healing things you never even caused. You made me smile again, a real smile that comes from the heart, and you made me feel understood, safe, and valued in a way I had not felt in a very long time. Being with you reminds me that love is not always something that hurts, sometimes it is something that quietly heals the pieces of us we thought were lost forever. I feel truly grateful that our paths crossed because out of all the people in this world somehow we found each other. When I think about you I do not just think about the present moment, I imagine simple moments in the future where we share quiet mornings, small conversations, and laughter that makes ordinary days feel special. The truth is that when I hold your hand I do not hold it just for the moment, I hold it with the hope that you might be the one who stays and the one who fills the spaces between my fingers not only physically but in life. On your birthday I simply want to say that I pray for your happiness, your success, and for every dream you carry in your heart to come true. You deserve a life full of light, peace, and beautiful achievements, and I hope that one day I will still be standing beside you, supporting you and believing in you with all my heart.
+            </p>
+        </div>
+    </section>
+
+    <!-- Cake Section -->
+    <section class="section">
+        <div class="cake-container">
+            <svg class="neon-cake" viewBox="0 0 100 100">
+                <path class="cake-line" d="M20,80 L80,80 L80,60 L20,60 Z" />
+                <path class="cake-line" d="M30,60 L70,60 L70,45 L30,45 Z" />
+                <line class="cake-line" x1="50" y1="45" x2="50" y2="30" />
+                <circle class="cake-line" cx="50" cy="25" r="3" style="stroke: #ff9f43;" />
+            </svg>
+            <br>
+            <button class="wish-btn" onclick="startWish()">HBD SAAD</button>
+           
+
+        </div>
+    </section>
+
+    <script>
+        const canvas = document.getElementById('mainCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let isStarfall = false;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color, speedY) {
+                this.x = x;
+                this.y = y;
+                this.size = Math.random() * 4 + 1;
+                this.speedX = (Math.random() - 0.5) * 3;
+                this.speedY = speedY || (Math.random() - 0.5) * 2;
+                this.color = color;
+                this.opacity = 1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (isStarfall) this.speedY += 0.05;
+                this.opacity -= 0.01;
+            }
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            for(let i=0; i<3; i++) {
+                particles.push(new Particle(e.x, e.y, '#bc13fe', 0));
+            }
+        });
+
+        function startWish() {
+            isStarfall = true;
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    particles.push(new Particle(
+                        Math.random() * canvas.width, 
+                        -20, 
+                        Math.random() > 0.5 ? '#bc13fe' : '#ffffff', 
+                        Math.random() * 5 + 2
+                    ));
+                }, i * 20);
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].opacity <= 0) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
